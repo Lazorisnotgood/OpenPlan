@@ -49,7 +49,6 @@ export default function Field({ value, onCommit, onNav, fk, ...rest }: Props) {
           if (onNav) onNav(e.key === 'ArrowUp' ? -1 : 1);
           else (e.target as HTMLInputElement).blur();
         } else if (e.key === 'Escape') {
-          setV(value);
           cancelled.current = true;
           (e.target as HTMLInputElement).blur();
         }
