@@ -19,6 +19,7 @@ const L = require('./lib.cjs'); const { step, eq, ok, proj, toast, row, tab, con
     await d.fill('abc'); await d.press('Enter');
     ok(/Enter a duration like/.test(await toast(pg)), 'invalid duration message missing');
     await L.until(async () => (await d.inputValue()) === '4d', 6000, 'invalid duration did not revert');
+    await L.until(() => pg.evaluate(() => document.activeElement?.getAttribute('aria-label') !== 'Task 23 Duration'), 6000, 'cursor did not leave the cell');
     await d.fill('9d'); await d.press('Escape');
     await L.until(async () => (await d.inputValue()) === '4d', 6000, 'Escape did not restore the saved duration');
     eq((await proj(pg)).tasks[22].duration, 4, 'Escape changed the saved duration');
